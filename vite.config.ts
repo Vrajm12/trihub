@@ -55,6 +55,7 @@ export default defineConfig({
         products: r('./products/index.html'),
         crm: r('./crm/index.html'),
         erp: r('./erp/index.html'),
+        blogs: r('./blogs/index.html'),
         automation: r('./automation/index.html'),
         mfgSystem: r('./mfg-system/index.html'),
         financeSystem: r('./finance-system/index.html'),

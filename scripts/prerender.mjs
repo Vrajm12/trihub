@@ -100,6 +100,12 @@ if (!erpBlogsHtml.includes('<!--app-->')) throw new Error('Missing <!--app--> pl
 await writeFile(erpBlogsPath, erpBlogsHtml.replace('<!--app-->', renderErpBlogs()))
 console.log('prerendered dist/erp-site/blogs/index.html')
 
+const mainBlogsPath = resolve(root, 'dist/blogs/index.html')
+const mainBlogsHtml = await readFile(mainBlogsPath, 'utf8')
+if (!mainBlogsHtml.includes('<!--app-->')) throw new Error('Missing <!--app--> placeholder in dist/blogs/index.html')
+await writeFile(mainBlogsPath, mainBlogsHtml.replace('<!--app-->', renderErpBlogs()))
+console.log('prerendered dist/blogs/index.html')
+
 const erpContactPath = resolve(root, 'dist/erp-site/contact/index.html')
 const erpContactHtml = await readFile(erpContactPath, 'utf8')
 if (!erpContactHtml.includes('<!--app-->')) throw new Error('Missing <!--app--> placeholder in dist/erp-site/contact/index.html')
