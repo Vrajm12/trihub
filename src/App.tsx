@@ -5,6 +5,7 @@ import { SkipLink } from '@/components/layout/SkipLink'
 import { StructuredData } from '@/components/seo/StructuredData'
 import { Footer } from '@/components/layout/Footer'
 import { DemoProvider } from '@/components/ui/DemoDialog'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { bindPointer } from '@/lib/pointer'
 import { Hero } from '@/sections/Hero'
 import { Problem } from '@/sections/Problem'
@@ -128,6 +129,7 @@ export default function App({ page = 'home' }: { page?: SitePageId | 'not-found'
           <PageContent page={page} />
         </main>
         <Footer />
+        <WhatsAppFloat />
         <StructuredData page={page} />
       </DemoProvider>
     </MotionConfig>

@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import { DemoProvider } from '@/components/ui/DemoDialog'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { ErpFooter, ErpHeader } from '@/components/layout/ErpSiteChrome'
 import { ErpLanding } from '@/sections/ErpLanding'
 import { company, site } from '@/lib/config'
@@ -54,6 +55,7 @@ export default function ErpLandingApp() {
           <ErpLanding />
         </main>
         <ErpFooter />
+        <WhatsAppFloat />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
       </DemoProvider>
     </MotionConfig>

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { CrmFooter, CrmHeader } from '@/components/layout/CrmSiteChrome'
 import { DemoProvider } from '@/components/ui/DemoDialog'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { bindPointer } from '@/lib/pointer'
 import { getCrmModulePage } from '@/data/crmModulePages'
 import { CrmModulePage } from '@/sections/CrmModulePage'
@@ -22,6 +23,7 @@ export default function CrmModuleApp({ moduleSlug }: { moduleSlug?: string }) {
             {module ? <CrmModulePage module={module} /> : <section className="container-x py-24"><h1 className="text-h2 font-semibold">This CRM module is unavailable.</h1></section>}
           </main>
           <CrmFooter />
+          <WhatsAppFloat />
         </div>
       </DemoProvider>
     </MotionConfig>

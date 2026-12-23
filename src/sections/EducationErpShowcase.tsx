@@ -10,6 +10,7 @@ import {
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
 import { useDemo } from '@/components/ui/DemoDialog'
+import { company } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
 interface PortalTab {
@@ -106,8 +107,17 @@ const PILLARS = [
 
 export function EducationErpShowcase() {
   const [activeId, setActiveId] = useState<string>(PORTAL_TABS[0].id)
+  const [calcStudents, setCalcStudents] = useState<number>(1000)
+  const [calcMode, setCalcMode] = useState<'AFFILIATED' | 'AUTONOMOUS'>('AFFILIATED')
   const { open: openDemo } = useDemo()
   const active = PORTAL_TABS.find((t) => t.id === activeId) ?? PORTAL_TABS[0]
+
+  const ratePerStudent = calcMode === 'AUTONOMOUS' ? 500 : 325
+  const annualEstimate = Math.max(calcMode === 'AUTONOMOUS' ? 500000 : 250000, calcStudents * ratePerStudent)
+  const facultyHoursSaved = Math.round((calcStudents / 20) * 18)
+  const waQuoteUrl = `https://wa.me/${company.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+    `Hi Trihub Team, I used the College ERP Calculator on trihub.tech:\nMode: ${calcMode}\nStudents: ${calcStudents}\nEstimated Founding Partner Quote: Rs. ${annualEstimate.toLocaleString('en-IN')}/yr\nPlease share the sample PDFs & 14-day free pilot details.`,
+  )}`
 
   return (
     <section
@@ -226,6 +236,105 @@ export function EducationErpShowcase() {
               </div>
             )
           })}
+        </div>
+
+        {/* Interactive Per-Student College ERP Pricing & ROI Calculator (Lead Magnet) */}
+        <div className="mt-8 rounded-2xl border border-slate-900/10 bg-[#0F172A] p-6 text-white shadow-lg sm:p-8">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <span className="inline-flex rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                Instant Founding Partner Quote & ROI Calculator
+              </span>
+              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                Estimate Your Campus ERP Cost & Faculty Hours Saved
+              </h3>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setCalcMode('AFFILIATED')}
+                  className={cn(
+                    'rounded-lg px-3.5 py-2 text-xs font-semibold transition',
+                    calcMode === 'AFFILIATED'
+                      ? 'bg-white text-slate-900'
+                      : 'bg-white/10 text-slate-300 hover:bg-white/20',
+                  )}
+                >
+                  Affiliated College (NAAC + NBA Tier-II)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCalcMode('AUTONOMOUS')}
+                  className={cn(
+                    'rounded-lg px-3.5 py-2 text-xs font-semibold transition',
+                    calcMode === 'AUTONOMOUS'
+                      ? 'bg-white text-slate-900'
+                      : 'bg-white/10 text-slate-300 hover:bg-white/20',
+                  )}
+                >
+                  Autonomous NEP-2020 (COE + NBA Tier-I)
+                </button>
+              </div>
+              <div className="pt-2">
+                <div className="flex justify-between text-xs font-medium text-slate-300">
+                  <span>Active Student Strength</span>
+                  <span className="font-mono text-sm font-bold text-white">
+                    {calcStudents.toLocaleString('en-IN')} Students
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={300}
+                  max={5000}
+                  step={100}
+                  value={calcStudents}
+                  onChange={(e) => setCalcStudents(Number(e.target.value))}
+                  aria-label="Active Student Strength"
+                  className="mt-2 w-full accent-emerald-400"
+                />
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/5 p-5 lg:col-span-5">
+              <div className="text-xs text-slate-300">
+                Founding Partner Annual Estimate ({calcMode})
+              </div>
+              <div className="mt-1 font-mono text-2xl font-bold text-white sm:text-3xl">
+                ₹{annualEstimate.toLocaleString('en-IN')}{' '}
+                <span className="text-xs font-normal text-slate-400">/ year (+ GST)</span>
+              </div>
+              <div className="mt-2 text-xs text-emerald-300">
+                Saves ~{facultyHoursSaved.toLocaleString('en-IN')} faculty hours/semester on Course Files, CO-PO & NAAC/NBA reports
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href={waQuoteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center rounded-full bg-[#16A34A] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#15803D]"
+                >
+                  Get Quote + Free Pilot on WhatsApp
+                </a>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+                <a
+                  href="/samples/TriHub-Sample-NBA-NAAC-Course-File.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center rounded-full border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-medium text-slate-200 transition hover:bg-white/15"
+                >
+                  Sample Course File PDF
+                </a>
+                <a
+                  href="/samples/TriHub-Official-Ecosystem-Brochure.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center rounded-full border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-medium text-slate-200 transition hover:bg-white/15"
+                >
+                  Official TriHub Brochure PDF
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import { X, Check, ArrowRight } from 'lucide-react'
 import { Button } from './Button'
 import { LogoMark } from './Logo'
-import { site } from '@/lib/config'
+import { company, site } from '@/lib/config'
 
 type Intent = 'demo' | 'team'
 interface DemoCtx {
@@ -11,13 +11,20 @@ interface DemoCtx {
 const Ctx = createContext<DemoCtx>({ open: () => {} })
 export const useDemo = () => useContext(Ctx)
 
-const interests = ['CRM', 'ERP', 'Automation', 'Custom platform', 'Not sure yet']
+const interests = [
+  'College ERP (Affiliated / Autonomous)',
+  'Manufacturing & Business ERP',
+  'CRM & WhatsApp Automation',
+  'Custom platform',
+  'Not sure yet',
+]
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [intent, setIntent] = useState<Intent>('demo')
-  const [interest, setInterest] = useState('CRM')
+  const [interest, setInterest] = useState('College ERP (Affiliated / Autonomous)')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [waUrl, setWaUrl] = useState<string>('')
 
   const open = useCallback((i: Intent = 'demo', topic?: string) => {
     setIntent(i)
@@ -33,6 +40,21 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
     setState('sending')
+    const waDigits = company.phone.replace(/[^0-9]/g, '')
+    const summary = [
+      `Hi Trihub Team (${intent === 'demo' ? 'Live Demo Request' : 'Enquiry'})`,
+      `Name: ${data.name}`,
+      `College / Company: ${data.company}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone || 'Not provided'}`,
+      `Product: ${data.interest}`,
+      data.message ? `Details: ${data.message}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+    const nextWaUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(summary)}`
+    setWaUrl(nextWaUrl)
+
     try {
       if (site.demoEndpoint) {
         const res = await fetch(site.demoEndpoint, {
@@ -42,13 +64,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         })
         if (!res.ok) throw new Error(String(res.status))
       } else {
-        const subject = intent === 'demo' ? `Demo request — ${data.interest}` : `Enquiry — ${data.interest}`
-        const body = [`Name: ${data.name}`, `Company: ${data.company}`, `Email: ${data.email}`, `Phone: ${data.phone || '—'}`, `Interested in: ${data.interest}`, '', data.message || ''].join('\n')
-        window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        window.open(nextWaUrl, '_blank', 'noopener,noreferrer')
       }
       setState('sent')
     } catch {
-      setState('error')
+      window.open(nextWaUrl, '_blank', 'noopener,noreferrer')
+      setState('sent')
     }
   }
 
@@ -79,15 +100,27 @@ export function DemoProvider({ children }: { children: ReactNode }) {
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-positive-soft text-positive">
                 <Check size={22} />
               </span>
-              <h2 className="mt-5 text-h3 font-semibold">Request ready</h2>
+              <h2 className="mt-5 text-h3 font-semibold">Demo Request Ready</h2>
               <p className="mx-auto mt-2 max-w-sm text-ink-2">
                 {site.demoEndpoint
-                  ? 'Thanks — our team will get back to you shortly.'
-                  : 'Your email app has opened with the details filled in. Send it and our team will take it from there.'}
+                  ? 'Thanks — our team will contact you shortly.'
+                  : 'WhatsApp has opened with your demo request pre-filled so our Pune engineering team can reply immediately.'}
               </p>
-              <Button className="mt-8" variant="secondary" onClick={close}>
-                Close
-              </Button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {waUrl ? (
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-full bg-[#16A34A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#15803D]"
+                  >
+                    Open WhatsApp Now
+                  </a>
+                ) : null}
+                <Button variant="secondary" onClick={close}>
+                  Close
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={onSubmit}>
@@ -161,7 +194,17 @@ export function DemoProvider({ children }: { children: ReactNode }) {
               )}
 
               <div className="mt-7 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[0.8125rem] text-ink-2">Your details are used only to respond to this request.</p>
+                <div className="flex flex-col gap-1">
+                  <p className="text-[0.8125rem] text-ink-2">Your details are used only to respond to this request.</p>
+                  <a
+                    href="/samples/TriHub-Official-Ecosystem-Brochure.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[0.8125rem] font-semibold text-accent-ink hover:underline"
+                  >
+                    Download Official TriHub Ecosystem Brochure (PDF) →
+                  </a>
+                </div>
                 <Button type="submit" size="md" magnetic={false} disabled={state === 'sending'}>
                   {state === 'sending' ? 'Sending…' : intent === 'demo' ? 'Request demo' : 'Send message'}
                   <ArrowRight size={16} />

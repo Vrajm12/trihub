@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { CrmFooter, CrmHeader } from '@/components/layout/CrmSiteChrome'
 import { DemoProvider } from '@/components/ui/DemoDialog'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { bindPointer } from '@/lib/pointer'
 import { CrmModulePage } from '@/sections/CrmModulePage'
 import { crmModulePages } from '@/data/crmModulePages'
@@ -17,6 +18,7 @@ export default function CrmLandingApp() {
           <CrmHeader />
           <main id="main" className="flex-1"><CrmModulePage module={module} /></main>
           <CrmFooter />
+          <WhatsAppFloat />
         </div>
       </DemoProvider>
     </MotionConfig>

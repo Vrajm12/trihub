@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { ErpFooter, ErpHeader } from '@/components/layout/ErpSiteChrome'
 import { DemoProvider } from '@/components/ui/DemoDialog'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { bindPointer } from '@/lib/pointer'
 import { getErpModulePage } from '@/data/erpModulePages'
 import { ErpModulePage } from '@/sections/ErpModulePage'
@@ -37,6 +38,7 @@ export default function ErpModuleApp({ moduleSlug }: { moduleSlug?: string }) {
             )}
           </main>
           <ErpFooter />
+          <WhatsAppFloat />
         </div>
       </DemoProvider>
     </MotionConfig>

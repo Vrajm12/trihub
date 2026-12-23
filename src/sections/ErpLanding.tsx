@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, Check, GraduationCap } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useDemo } from '@/components/ui/DemoDialog'
+import { EducationErpShowcase } from '@/sections/EducationErpShowcase'
 import { ease } from '@/lib/motion'
 
 const workflows = [
@@ -155,6 +156,8 @@ export function ErpLanding() {
         </div>
       </section>
 
+      <EducationErpShowcase />
+
       <section id="workflows" aria-labelledby="workflows-title" className="container-x scroll-mt-24 py-[var(--section-y)]">
         <motion.div {...enter(0)} className="max-w-2xl">
           <p className="eyebrow">What the ERP supports</p>
@@ -265,10 +268,18 @@ export function ErpLanding() {
                 We’ll discuss the workflows you need, what is in scope, and where configuration or integration needs a closer look.
               </p>
             </div>
-            <Button size="lg" variant="light" onClick={() => open('demo', 'ERP')} className="shrink-0">
-              Request a walkthrough
-              <ArrowRight size={17} aria-hidden />
-            </Button>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="/blogs/"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                NAAC / NBA Guides &amp; Comparison
+              </a>
+              <Button size="lg" variant="light" onClick={() => open('demo', 'ERP')} className="shrink-0">
+                Request a walkthrough
+                <ArrowRight size={17} aria-hidden />
+              </Button>
+            </div>
           </div>
         </div>
       </section>
