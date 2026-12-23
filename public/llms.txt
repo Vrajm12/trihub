@@ -1,44 +1,39 @@
-# Trihub
+# Trihub — Higher-Education ERP, CRM & Business Automation Platform
 
-> Trihub is a business software platform by Triverse Solutions Private Limited (Kamshet, Maharashtra, India) that brings CRM, ERP, workflow automation, analytics and custom business software together on one connected system, configured around how each business actually works. Pricing is on request.
+> Trihub by Triverse Solutions Private Limited (Pune / Kamshet, Maharashtra, India) is a connected Higher-Education College ERP (built for both Affiliated and Autonomous colleges in India) alongside CRM, ERP and workflow automation software for growing enterprises.
 
 Website: https://trihub.tech
 Publisher: Triverse Solutions Private Limited — https://triversesolutions.co.in
 Contact: support@trihub.tech
 
-## What Trihub does
+## Flagship Product: Trihub Higher-Education College ERP (India)
 
-- **CRM** — lead capture from forms, ads and WhatsApp; contacts; follow-up reminders; custom sales stages; pipeline and conversion analytics.
-- **ERP** — procurement and purchase orders, multi-location inventory, operations and work orders, HR (attendance, leave, roles, payroll inputs), project and job costing, finance (GST-ready invoicing, receivables, expenses).
-- **Automation** — visual workflows with triggers, conditions and actions across modules: lead assignment, WhatsApp and email messages, approvals, scheduled jobs, webhooks.
-- **Analytics** — role-specific dashboards built on live operational data.
-- **Communication** — WhatsApp, email and call activity attached to the right customer, deal or record.
-- **Custom software** — custom CRMs, ERPs, client portals, internal tools, dashboards and API integrations, designed around a business's own processes.
+Designed specifically for **Affiliated Engineering / Degree Colleges** AND **Autonomous NEP-2020 Institutions**, running on one unified PostgreSQL + NestJS + Next.js platform with **12 verified RBAC role portals** (Admin, Principal, HOD, Faculty, Student, IQAC Coordinator, Controller of Examinations, Finance Officer, Librarian, HR Manager, Office Admin, Parent).
 
-All modules share one data model, so a won deal can create the customer record, order and invoice without re-entry.
+### 1. 1-Click Statutory & Accreditation Reports (PDF, Editable DOCX, Formula XLSX)
+- **AICTE:** Mandatory Disclosure (Annexure-18 — all 16 sections), EoA compliance check, SFR (1:20 / 1:15) & 1:2:6 Cadre Ratio.
+- **NAAC:** Legacy 7-Criteria RAF (SSR / AQAR / Official DVV Excel Data Templates with Affiliated 100/350/110/100/140/100/100 vs Autonomous 150/300/150/100/100/100/100 weights) + New NAAC Binary Accreditation (50 Indicators) & Maturity-Based Graded Levels (MBGL Levels 1–5) + One Nation One Data (ONOD) cross-report lock.
+- **NBA:** Tier-I (Autonomous) and Tier-II (Affiliated) 10-Criteria 1,000-mark Self-Assessment Report (SAR), Faculty Qualification Index (FQ), Table B.3.3.2a/b/c PO/PSO Attainment.
+- **NIRF & AISHE:** NIRF Engineering DCS (TLR, RPC, GO, OI) and AISHE DCF-II Category × Gender enrolment & staff matrices synchronized via ONOD.
+- **Faculty Academic Files:** Unit-wise Course Plan / Lesson Plan (Bloom’s Taxonomy L1–L6 + Content Beyond Syllabus), Daily Teaching Diary / Logbook, 15-Section Master Course File Dossier, 80:20 Direct + Indirect CO–PO Attainment Excel Workbook, Slow & Fast Learners Report (NAAC 2.2.1), Mentor–Mentee Register, and Statutory Attendance Consolidation & Detention Register (<75% Shortage / <65% Detention).
 
-## Who it is for
+### 2. Pure Data-Driven Student Lifecycle (Admission to Leaving Certificate)
+- **Admission -> FY Enrollment:** Automated StudentProfile, Roll/PRN, Section allotment, Sem 1 Enrollment, and Fee Assessment.
+- **Exams & ATKT / Backlogs:** Hall Ticket PDF (gated by attendance detention & fee dues), Autonomous Blind Coding, Grace Moderation, Revaluation, Transcript PDF, NAD/ABC CSV, and automatic Result -> StudentBacklog (FAILED/CLEARED) & SGPA/CGPA sync.
+- **Year-to-Year Promotion:** Configurable Progression AST (`MAX_BACKLOGS`, `MIN_CGPA`, `ATKT_CREDIT_CAP`, `NO_PRIOR_YEAR_BACKLOGS`) + automatic next-year FeeDemand generation on promotion.
+- **5-Department No-Dues Gate & Leaving Certificate (LC):** Hard-blocks Leaving Certificate / Transfer Certificate if Accounts/Fees, Central Library (books/fines), Hostel, or Department Labs/Inventory have open dues; automatically closes student lifecycle (`GRADUATED` / `TRANSFERRED`) and creates Alumni profile on issuance.
 
-Growing businesses that have outgrown spreadsheets and disconnected apps: SMEs, startups, education (admissions, students, fees), real estate (portal leads, site visits, bookings), manufacturing (inventory, procurement, production, dispatch), professional services (clients, projects, timesheets, billing), healthcare (enquiries, appointments, billing) and retail (stock, orders, customers).
+### 3. Transparent Pricing & Hosting Options (India)
+- **Essential Campus (Affiliated Colleges):** ₹250–₹300 / student / year (min. ₹1.5L/yr) + ₹50,000 setup.
+- **Pro Accreditation (Affiliated + NAAC/NBA/AICTE/NIRF/AISHE):** ₹400–₹500 / student / year (min. ₹2.5L/yr) + ₹1,00,000 setup.
+- **Autonomous & NEP-2020 Enterprise:** ₹600–₹850 / student / year (min. ₹5L/yr) + ₹1,75,000 setup.
+- **Hosting Options:** TriHub Managed Cloud SaaS (10-day launch), Dedicated AWS Mumbai Single-Tenant Cloud, or College On-Premise Server with annual AMC.
 
-## Plans
-
-- CRM: Starter (small teams), Growth (growing businesses), Enterprise (complex organisations).
-- ERP: custom, built around the customer's operations.
-- Custom platform: scoped on request.
-
-Pricing for every plan is provided on request after a demo.
-
-## How implementation works
-
-1. Map how work moves through the business today.
-2. Configure Trihub around stages, roles and approvals; build custom modules where needed.
-3. Migrate existing data and train each team.
-4. Ongoing support and extension by the team that built the system.
+## Enterprise CRM, Business ERP & Custom Software
+Trihub also powers SMEs, manufacturing, real estate, healthcare and services businesses with unified CRM, procurement, multi-location inventory, HR, project costing, GST finance and WhatsApp/email workflow automation.
 
 ## Pages
-
-- [Home](https://trihub.tech/): product overview, modules, industries, plans and FAQ
+- [Home](https://trihub.tech/): Education ERP showcase, live screenshots, CRM/ERP modules, pricing & FAQ
 - [Privacy Policy](https://trihub.tech/privacy/)
 - [Terms of Use](https://trihub.tech/terms/)
-- [Triverse Solutions](https://triversesolutions.co.in): the company that builds Trihub
+- [Triverse Solutions](https://triversesolutions.co.in): publisher & engineering company

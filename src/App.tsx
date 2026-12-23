@@ -11,6 +11,7 @@ import { Problem } from '@/sections/Problem'
 import { SystemSection } from '@/sections/SystemSection'
 import { Crm } from '@/sections/Crm'
 import { Erp } from '@/sections/Erp'
+import { EducationErpShowcase } from '@/sections/EducationErpShowcase'
 import { Automation } from '@/sections/Automation'
 import { CustomSoftware } from '@/sections/CustomSoftware'
 import { Industries } from '@/sections/Industries'
@@ -34,6 +35,7 @@ export default function App() {
           <div id="solutions">
             <Crm />
             <Erp />
+            <EducationErpShowcase />
             <Automation />
             <CustomSoftware />
           </div>
